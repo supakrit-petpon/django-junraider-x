@@ -1,0 +1,36 @@
+{% extends 'app_general/components/base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="home-landing-section">
+  <h1 class="home-landing-text">จันทร์ไรเดอร์</h1>
+  <h5 class="home-landing-text">ไอศกรีมอร่อย ส่งบ่อย ส่งแม่น</h5>
+  <h6 class="home-landing-text">จัดส่งไอศกรีมรสโปรดของคุณ ทุกวันจันทร์แรก จันทร์ที่สอง จันทร์ที่สาม ของแต่ละละเดือน</h6>
+  <p>
+    <a class="button" href="{% url "foods" %}">ดูเมนูทั้งหมด</a>
+    <a class="button button-primary" href="{% url "subscription" %}">ลงทะเบียนรับโปรโมชัน</a>
+  </p>
+</section>
+<section class="content-section">
+ <div class="content-container">
+   <h4 class="content-title text-center">อธิบายอะไรสักหน่อย</h4>
+   <div class="grid grid-3">
+    <div>
+        <img class="image-block" src="{% static "app_general/home-about-1.jpg" %}">
+        <p>จันทร์ไรเดอร์ คือ บริการจัดส่งไอศกรีมอร่อยถึงมือคุณ เดือนละครั้ง ในวันจันทร์ที่คุณสะดวกรับ</p>
+    </div>
+    <div>
+        <img class="image-block" src="{% static "app_general/home-about-2.jpg" %}">
+        <p>จันทร์ไรแมน คือ พนักงานส่งไอศกรีมขี่ไวแบบไม่ย้อนศร</p>
+    </div>
+    <div>
+        <img class="image-block" src="{% static "app_general/home-about-3.jpg" %}">
+        <p>ไอศกรีมทุกรสรังสรรค์มาแบบพีถีพิถัน</p>
+    </div>
+   </div>
+   <p class="text-center">
+    <a class="button" href="{% url "about" %}">เกี่ยวกับจันทร์ไรเดอร์</a>
+   </p>
+ </div>
+</section>
+{% endblock %}

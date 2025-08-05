@@ -1,0 +1,67 @@
+Set up Project:
+    1. สร้าง pipenv สำหรับ Project
+        1.1 ลง python(version แล้วแต่)
+        1.2 pipenv shell เข้าสู่ env
+    2. สร้าง project Django 
+        2.1 django-admin startproject [project name]
+    3. สร้าง app
+        3.1 python manage.py startapp your_app_name
+    4. Run server
+        4.1 python manage.py runserver
+
+Overview Djago Flow(MTV):
+    ขาเช้า urls -> views <-> models
+    ขาออก models -> views(templates, tags, fiter)
+
+Variable:
+    อยู่ภายใน {{ [var] }} เช่น {{ food.id }}
+
+Django Tag:
+    ประกอบด้วย {% [ชื่อ tag] %}{% end[ชื่อ tag] %} เช่น {%block content%}{%endblock%}
+
+Filter:
+    จะอยู่ภายใน Tag หลังตัวแปร {{ date | date:'j N Y'}} เช่น {}
+
+
+
+Set up Database:
+    run mysql server: sudo /Applications/XAMPP/xamppfiles/xampp startmysql
+    stop mysql server: sudo /Applications/XAMPP/xamppfiles/xampp stopmysql
+
+    1.สร้าง Database
+        1.1 register database connent ที่ setting.py
+    2. Run Migrate
+        2.1 python manage.py migrate
+
+Database Model:
+    1. สร้าง/แก้ไข Model
+    2. makemigrate (สเหมือน commit)
+        2.1 เตรียมสร้างขึ้น database จริง : 
+            python manage.py makemigrations [app_name]
+    3. migrate(สเหมือน push)
+        3.1 สร้างขึ้น database จริง: 
+            python manage.py migrate
+
+ORM:
+    #สำหรับ test models ใน shell ก่อนใช้งาน
+        - โดย python manage.py shell
+        1. Install ส่วนเสริมช่วยในการใช้ shell
+            1.1 install bpython --dev #ใช้ใน dev ช่วย autocomplete คำสั่ง
+            1.2 shell
+
+Admin Management:
+    1. create superuser
+    2. Register model ที่สร้างไว้ใน app
+        - admin.site.register([model นั้นๆ])
+
+
+
+Pre Deploy:
+    1.เตรียม .env file จัดการข้อมูลฐานข้อมูล ใน project
+        - pipenv install python-dotenv
+        - สร้างไฟล์ .env สำหรับข้อมูลต่างๆที่จะไปใช้ใน production
+
+Git:
+    - git init
+    - Create .gitignore
+    - git add, commit, push
