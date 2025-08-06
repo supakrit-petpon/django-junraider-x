@@ -47,6 +47,7 @@ INSTALLED_APPS = [
     #Register app ที่สร้าง
     'app_general.apps.AppGeneralConfig',
     'app_foods.apps.AppFoodsConfig',
+    'app_users.apps.AppUsersConfig'
 ]
 
 MIDDLEWARE = [
@@ -136,3 +137,8 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+
+#Auth
+LOGIN_REDIRECT_URL = "home"
+LOGOUT_REDIRECT_URL = "home"

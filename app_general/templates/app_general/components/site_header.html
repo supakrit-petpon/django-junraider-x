@@ -4,6 +4,28 @@
     <img src="{% static "app_general/logo.png" %}">
     <span>จันทร์ไรเดอร์</span>
   </a>
-  <a class="site-header-item" href="{% url 'foods' %}">เมนูทั้งหมด</a>
-  <a class="site-header-item" href="{% url 'about' %}">เกี่ยวกับ</a>
+  <a class="site-header-item" href="{% url 'foods' %}">
+    <span>เมนูทั้งหมด</span>
+  </a>
+  <a class="site-header-item" href="{% url 'about' %}">
+    <span>เกี่ยวกับ</span>
+  </a>
+  {% if user.is_authenticated %}
+  <a class="site-header-item" href="#">
+    <span>{{user.username}}</span>
+  </a>
+  <form class="site-header-item" action="{% url 'logout' %}" method="post">
+    {% csrf_token %}
+    <button class='logout-form' type="submit">
+      <span>ออกจากระบบ</span>
+    </button>
+  </form>
+  {% else %}
+  <a class="site-header-item" href="{% url 'login' %}">
+    <span>เข้าสู่ระบบ</span>
+  </a>
+  <a class="site-header-item" href="#">
+    <span>สมัครสมาชิก</span>
+  </a>
+  {% endif %}
 </header>
