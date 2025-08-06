@@ -1,9 +1,9 @@
 from django.http import HttpRequest, HttpResponseRedirect
 from django.shortcuts import render
 from django.urls import reverse
-
 from app_users.forms import RegisterForm
 from django.contrib.auth import login
+from django.contrib.auth.decorators import login_required
 
 # Create your views here.
 def register(request: HttpRequest):
@@ -19,3 +19,7 @@ def register(request: HttpRequest):
     # Get
     context = {'form': form}
     return render(request, "app_users/register.html", context)
+
+@login_required #ป้องกันการยังไม่ได้ login
+def dashboard(request: HttpRequest):
+    return render(request, "app_users/dashboard.html")
