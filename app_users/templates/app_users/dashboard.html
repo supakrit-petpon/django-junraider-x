@@ -3,8 +3,7 @@
 {% block content %}
   <section class="content-section content-section-single">
     <div class="content-container content-container-narrow">
-        {% include "app_users/components/user-menu.html" %}
-        <h5>{% block user-menu-info %}แดชบอร์ด{% endblock %}</h5>
+        {% include "app_users/components/user-menu.html" with content_title='แดชบอร์ด' %}
         <p>เข้ามาแง้ว</p>
     </div>
   </section>
