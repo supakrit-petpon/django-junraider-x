@@ -1,5 +1,9 @@
 from django.db import models
-from django.contrib.auth.models import User
+from django.contrib.auth.models import User, AbstractUser
+
+#สร้าง Custom User 
+class CustomUser(AbstractUser):
+    email = models.EmailField(unique=True)
 
 # Create your models here.
 class Profile(models.Model):
@@ -7,4 +11,4 @@ class Profile(models.Model):
     phone = models.CharField(max_length=10, default="")
     
     #relation with user(django ให้มา)
-    user = models.OneToOneField(User, on_delete=models.CASCADE)
+    user = models.OneToOneField(CustomUser, on_delete=models.CASCADE)
