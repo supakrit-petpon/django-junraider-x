@@ -1,11 +1,9 @@
 from django.http import HttpRequest, HttpResponseRedirect
 from django.shortcuts import render
 from django.urls import reverse, reverse_lazy
-from app_users.forms import CustomPasswordChangeForm, ExtendedProfileForm, RegisterForm, UserProfileForm
+from app_users.forms import ExtendedProfileForm, RegisterForm, UserProfileForm
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
-from django.contrib.auth.views import PasswordChangeView
-from django.views import View
 
 # Create your views here.
 def register(request: HttpRequest):
@@ -63,11 +61,3 @@ def profile(request: HttpRequest):
     #Get
     context = {'form' : form, 'extended_form': extended_form}
     return render(request, "app_users/profile.html", context)
-
-class PasswordChangeView(PasswordChangeView):
-        form_class = CustomPasswordChangeForm
-        template_name = 'app_users/password_change_form.html'  # Your custom template
-        success_url = reverse_lazy('password_change_done')  # Redirect after successful change
-
-def password_change_done(request):
-   return render(request, "app_users/password_change_done.html")  # Your custom template

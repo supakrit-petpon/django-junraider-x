@@ -1,4 +1,4 @@
-from django.contrib.auth.forms import UserCreationForm, PasswordChangeForm
+from django.contrib.auth.forms import UserCreationForm
 from django import forms
 from django.contrib.auth.models import User
 
@@ -26,7 +26,3 @@ class ExtendedProfileForm(forms.ModelForm):
         widgets = {
             "address": forms.Textarea(attrs = {"rows": 3})
         }
-
-
-class CustomPasswordChangeForm(PasswordChangeForm):
-    pass
