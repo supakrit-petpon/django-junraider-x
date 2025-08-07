@@ -1,11 +1,12 @@
 {% extends 'app_general/components/base.html' %} 
-{% block site_title %} สมัครสมาชิก | {% endblock %}
+{% block site_title %} แดชบอร์ด | {% endblock %}
 {% block content %}
-  <div class="content-section content-section-single">
-    <div class="content-container">
-        <h3 class="content-title">แดชบอร์ด</h3>
+  <section class="content-section content-section-single">
+    <div class="content-container content-container-narrow">
+        {% include "app_users/components/user-menu.html" %}
+        <h5>{% block user-menu-info %}แดชบอร์ด{% endblock %}</h5>
         <p>เข้ามาแง้ว</p>
     </div>
-  </div>
+  </section>
 {% endblock %}
   

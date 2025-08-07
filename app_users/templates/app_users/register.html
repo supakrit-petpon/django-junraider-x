@@ -1,8 +1,8 @@
 {% extends 'app_general/components/base.html' %} 
 {% block site_title %} สมัครสมาชิก | {% endblock %}
 {% block content %}
-  <div class="content-section content-section-single">
-    <div class="content-container">
+  <section class="content-section content-section-single">
+    <div class="content-container content-container-narrow">
         <h3 class="content-title">สมัครสมาชิก</h3>
         <form action="{% url "register" %}" method="post">
             {% csrf_token %}
@@ -32,6 +32,6 @@
             </p>
         </form>
     </div>
-  </div>
+  </section>
 {% endblock %}
   
