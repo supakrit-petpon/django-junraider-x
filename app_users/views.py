@@ -1,24 +1,77 @@
+from app_users.forms import ExtendedProfileForm, RegisterForm, UserProfileForm
+from django.core.mail import EmailMessage
+from django.contrib.auth.decorators import login_required
 from django.http import HttpRequest, HttpResponseRedirect
 from django.shortcuts import render
-from django.urls import reverse, reverse_lazy
-from app_users.forms import ExtendedProfileForm, RegisterForm, UserProfileForm
-from django.contrib.auth import login
-from django.contrib.auth.decorators import login_required
+from django.template.loader import render_to_string #render html แล้วเก็บเป็น string
+from django.urls import reverse
+from django.utils.http import urlsafe_base64_encode, urlsafe_base64_decode
+from django.utils.encoding import force_bytes
 
-# Create your views here.
+
+from app_users.models import CustomUser
+from utils.activation_token_generator import activation_token_generator
+
+# Create your views here
 def register(request: HttpRequest):
     # Post
     if request.method == "POST":
         form = RegisterForm(request.POST)
         if form.is_valid():
-            user = form.save()
-            login(request, user)
-            return HttpResponseRedirect(reverse('home'))
+            #Register User(is_active = False)
+            user: CustomUser = form.save(commit=False)
+            user.is_active = False
+            user.save()
+
+            #Build email body HTML
+            context = {
+                "protocal" : request.scheme,
+                "host": request.get_host(),
+                "uidb64": urlsafe_base64_encode(force_bytes(user.id)),
+                "token": activation_token_generator.make_token(user)
+            }
+            email_body = render_to_string("app_users/activate_email.html", context)
+
+            #Send Email
+            email = EmailMessage(
+                to=[user.email], 
+                subject="Activate Account หน่อยครับ", 
+                body=email_body
+            )
+            email.send()
+
+            #Redirect to thankyou page
+            return HttpResponseRedirect(reverse('register_thankyou'))
     else:
         form = RegisterForm()
     # Get
     context = {'form': form}
     return render(request, "app_users/register.html", context)
+
+def register_thankyou(request: HttpRequest):
+    return render(request, "app_users/register_thankyou.html")
+
+def activate(request: HttpRequest, uidb64: str, token: str):
+    site_title = "Activate account เรียบร้อย"
+    site_description = "คุณสามารถเข้าสู่ระบบได้เลย"
+    is_valid = True
+
+    # Decode user_id
+    id = urlsafe_base64_decode(uidb64).decode()
+    try:
+        user: CustomUser = CustomUser.objects.get(id=id)
+        if not activation_token_generator.check_token(user, token):
+            raise Exception("Check token false")
+        user.is_active = True
+        user.save()
+    except:
+        print("Activate ไม่ผ่าน")
+        site_title = "Activate account ไม่ได้"
+        site_description = "ลิ้งอาจถูกใช้ไปแล้ว หรือหมดอายุ"
+        is_valid = False
+
+    context = {'title': site_title, 'description': site_description, 'is_valid': is_valid}
+    return render(request, "app_users/activate.html", context)
 
 @login_required #ป้องกันการยังไม่ได้ login
 def dashboard(request: HttpRequest):
