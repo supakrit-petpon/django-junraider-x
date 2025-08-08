@@ -10,7 +10,7 @@ from django.utils.encoding import force_bytes
 
 
 from app_users.models import CustomUser
-from utils.activation_token_generator import activation_token_generator
+from .utils.activation_token_generator import activation_token_generator
 
 # Create your views here
 def register(request: HttpRequest):

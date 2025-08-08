@@ -144,9 +144,14 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 LOGIN_REDIRECT_URL = "home"
 LOGOUT_REDIRECT_URL = "home"
 LOGIN_URL = "login"
-AUTH_USER_MODEL = "app_users.CustomUser"
 
-#Email
+AUTH_USER_MODEL = "app_users.CustomUser"
+AUTHENTICATION_BACKENDS = [
+    "app_users.utils.auth_email_backend.EmailBackend",
+    "django.contrib.auth.backends.ModelBackend",
+]
+
+#Email การส่งเมล
 EMAIL_BACKEND = "django.core.mail.backends.filebased.EmailBackend"
 EMAIL_FILE_PATH = BASE_DIR / "test_inbox" #สำหรับ test การส่ง mail
 PASSWORD_RESET_TIMEOUT = 600 
