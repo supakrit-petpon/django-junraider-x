@@ -21,10 +21,24 @@
             <p>*** เมนูพิเศษสุด Premium</p>
             {% endif%}
             <p>โปรโมชันถึงวันที่ {{ food.promotion_end_at | date:'j N Y'}}</p>
-            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Non optio vitae consectetur nemo adipisci autem ex maiores atque, expedita hic facere architecto itaque quasi cumque voluptate laboriosam dolorem praesentium maxime!</p>
+            <p>{{food.description}}</p>
+            {% if user.is_authenticated %}
+              {% if not is_favorite_food %}
+                <form action="{% url "favorite_food" food.id %}" method='post'>
+                  {% csrf_token %}
+                  {{form.as_p}}
+                  <div>
+                    <button class="button button-primary" type="submit">เพิ่มเมนูโปรด</button>
+                  </div>
+                </form>
+              {% else %}
+                <p>นี้คือเมนูโปรดของคุณ</p>
+              {% endif %}
+            {% else %}
             <p>
               <a class="button button-primary" href="{% url "subscription" %}">ลงทะเบียนรับโปรโมชัน</a>
             </p>
+            {% endif %}
           </div>
         </div>
     {% else %}
