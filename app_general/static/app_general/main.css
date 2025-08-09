@@ -253,6 +253,13 @@ input[type='email']:focus{
     text-decoration: none;
 }
 
+.food-card{
+    border: 0.5px solid #474747;
+    border-radius: 4px;
+    padding: 4px 16px;
+    margin-bottom: 16px;
+}
+
 /* Dark Theme */
 body.dark {
     color: white;

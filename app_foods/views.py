@@ -1,3 +1,4 @@
+from django.urls import reverse
 from app_foods.forms import FavoriteFoodForm
 from app_users.models import UserFavoriteFood
 from .models import Food
@@ -62,3 +63,9 @@ def favorite_food(request: HttpRequest, food_id):
             print("Create" if is_created else "Update")
 
     return HttpResponseRedirect(request.headers.get('referer'))
+
+@login_required
+def unfavorite_food(request: HttpRequest, food_id):
+    if request.method == "POST":
+        request.user.favorite_food_set.remove(Food(id=food_id))
+    return HttpResponseRedirect(reverse('dashboard'))

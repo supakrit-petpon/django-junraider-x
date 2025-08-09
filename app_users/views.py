@@ -9,7 +9,7 @@ from django.utils.http import urlsafe_base64_encode, urlsafe_base64_decode
 from django.utils.encoding import force_bytes
 
 
-from app_users.models import CustomUser
+from app_users.models import CustomUser, UserFavoriteFood
 from .utils.activation_token_generator import activation_token_generator
 
 # Create your views here
@@ -75,7 +75,11 @@ def activate(request: HttpRequest, uidb64: str, token: str):
 
 @login_required #ป้องกันการยังไม่ได้ login
 def dashboard(request: HttpRequest):
-    return render(request, "app_users/dashboard.html")
+    favorite_foods_pivot = request.user.favorite_food_pivot_set.order_by("-level")
+    context= {
+        'favorite_foods_pivot': favorite_foods_pivot
+    }
+    return render(request, "app_users/dashboard.html", context)
 
 @login_required
 def profile(request: HttpRequest):
