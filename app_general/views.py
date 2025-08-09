@@ -4,13 +4,16 @@ from django.shortcuts import render
 from django.http.response import HttpResponseRedirect
 from django.urls import reverse #แปลง url ที่เป็นชื่อให้เป็น url จริงๆ
 from app_general.forms import SubscriptionModelForm
-from .models import Subcription
+from django.core.exceptions import PermissionDenied
 
 # Create your views here.
 def home(request: HttpRequest):
     return render(request, 'app_general/home.html')
 
 def about(request: HttpRequest):
+    #การบล็อคถ้าไม่ใช่ superuser
+    # if not request.user.is_superuser:
+    #     raise  PermissionDenied()
     return render(request, 'app_general/about.html')
 
 def subscription(request: HttpRequest):
